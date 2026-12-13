@@ -1,11 +1,12 @@
-# Task 1: Simple URL Shortener
+# Simple URL Shortener (CodeAlpha Task 1)
 
-Spring Boot REST API that shortens valid HTTP/HTTPS URLs into unique Base62 short codes stored in PostgreSQL and redirects short links back to their original URLs.
+Spring Boot REST API with a lightweight built-in web UI that shortens valid HTTP/HTTPS URLs into unique Base62 short codes stored in PostgreSQL and redirects short links back to their original URLs.
 
 ## Tech Stack
 - Java 21, Spring Boot 3.5.16
 - Spring Web, Bean Validation, Spring Data JPA
 - PostgreSQL (runtime) & H2 PostgreSQL mode (automated tests)
+- Static HTML/CSS/JS frontend served at `/`
 - JUnit 5, Spring Boot Test (`MockMvc`), Mockito
 
 ## Configuration
@@ -36,10 +37,13 @@ CREATE DATABASE url_shortener_db;
 .\mvnw.cmd spring-boot:run
 ```
 
+Once running, open **http://localhost:8081/** in your browser to shorten URLs, copy short links, and inspect short codes from the web UI.
+
 ## API Endpoints
 
 | Method | Path | Description | Status Codes |
 | --- | --- | --- | --- |
+| `GET` | `/` | Built-in web frontend | `200` |
 | `POST` | `/api/urls` | Create a short URL from an HTTP/HTTPS URL | `201`, `400`, `503` |
 | `GET` | `/{shortCode}` | Redirect to the original URL (`Location` header) | `302`, `404` |
 | `GET` | `/api/urls/{shortCode}` | Retrieve metadata for a short code | `200`, `404` |

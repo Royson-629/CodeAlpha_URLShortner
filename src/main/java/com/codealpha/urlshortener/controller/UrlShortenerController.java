@@ -39,7 +39,7 @@ public class UrlShortenerController {
         return ResponseEntity.ok(urlShortenerService.getUrlDetails(shortCode));
     }
 
-    @GetMapping("/{shortCode}")
+    @GetMapping("/{shortCode:[^.]+}")
     public ResponseEntity<Void> redirectToOriginalUrl(@PathVariable String shortCode) {
         String originalUrl = urlShortenerService.resolveOriginalUrl(shortCode);
         return ResponseEntity
